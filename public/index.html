@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Dance Studio</title>
+<meta name="description" content="Dance classes for kids ages 2–18: ballet, tap, jazz, hip hop and competition company.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#home" aria-label="Starlight Dance Studio, home">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 2l4.6 11.6L37 14.4l-9.6 8 3.1 12.1L20 27.8 9.5 34.5l3.1-12.1-9.6-8 12.4-.8z"/></svg>
+   <span>Starlight<br><small style="font-size:13px;letter-spacing:0">Dance Studio</small></span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  <nav class="nav" id="nav" aria-label="Main">
+   <a href="#about">About</a>
+   <a href="#classes">Classes</a>
+   <a href="#programs">Programs</a>
+   <a href="#schedule">Schedule</a>
+   <a href="#events" hidden>Events</a>
+   <a href="#tuition">Tuition</a>
+   <a href="#faq">FAQ</a>
+   <a href="#contact">Contact</a>
+   <a class="portal" href="#" data-link="portal">Parent Portal</a>
+   <a class="btn" href="#" data-link="register">Sign up</a>
+  </nav>
+ </div>
+</header>
+
+<!-- ============ HERO / STAGE ============ -->
+<section class="hero" id="home">
+ <div class="wrap">
+  <div>
+   <h1>Where little dancers <em>shine</em></h1>
+   <p>Ballet, tap, jazz, hip hop and lyrical for ages 2–18, taught in a warm, encouraging studio. Every dancer gets a spot on our recital stage.</p>
+   <div class="cta">
+    <a class="btn" href="#" data-link="register">Register for classes</a>
+    <a class="btn ghost" href="#" data-link="portal">Parent Portal</a>
+   </div>
+  </div>
+  <svg class="stage" viewBox="0 0 600 470" role="img" aria-label="Illustration of a dancer on a lit stage">
+   <defs>
+    <symbol id="dancer" viewBox="0 0 100 100">
+     <g fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="50" cy="20" r="7.5" stroke="none"/><circle cx="55.5" cy="13.5" r="4" stroke="none"/>
+      <path d="M46 29h8l2.5 23h-13z" stroke-width="1"/>
+      <path d="M47 32Q34 22 24 8M53 32Q66 21 78 10" fill="none" stroke-width="4"/>
+      <path d="M27 55Q50 46 73 55Q50 62 27 55z" stroke-width="1"/>
+      <path d="M48 58L47 96M52 58Q70 63 93 58" fill="none" stroke-width="5"/>
+     </g>
+    </symbol>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a2e"/><stop offset="1" stop-color="#2a1a16"/></linearGradient>
+    <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8243f"/><stop offset=".5" stop-color="#e03a59"/><stop offset="1" stop-color="#9c1c34"/></linearGradient>
+    <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c9" stop-opacity=".8"/><stop offset="1" stop-color="#fff3c9" stop-opacity="0"/></radialGradient>
+   </defs>
+   <rect x="0" y="0" width="600" height="470" fill="#3a2830"/>
+   <g fill="url(#curtain)">
+    <path d="M0 0h120c-10 120 10 260 -20 400H0z"/><path d="M600 0H480c10 120-10 260 20 400h100z"/>
+    <path d="M0 0h600v46c-60 18-120-10-150 10s-90-12-150 0-90 18-150 0S40 46 0 56z"/>
+   </g>
+   <g stroke="#00000033" stroke-width="3" fill="none"><path d="M30 60c-6 100 6 220-10 330M70 52c-8 120 8 230-14 344M530 60c6 100-6 220 10 330M570 52c8 120-8 230 14 344"/></g>
+   <path d="M60 380h480l60 90H0z" fill="url(#floor)"/>
+   <path d="M60 380h480" stroke="#ffd9b0" stroke-opacity=".35" stroke-width="2"/>
+   <path class="beam" d="M210 40L330 40 400 400 140 400z" fill="url(#beam)"/>
+   <path class="beam b2" d="M380 40L460 40 450 400 250 400z" fill="url(#beam)" opacity=".6"/>
+   <ellipse cx="300" cy="402" rx="150" ry="26" fill="url(#pool)"/>
+   <ellipse cx="290" cy="400" rx="60" ry="8" fill="#000" opacity=".35"/>
+   <use href="#dancer" x="190" y="190" width="215" height="215" color="#fff7f2"/>
+   <g fill="#fff" opacity=".85"><circle cx="160" cy="120" r="2"/><circle cx="450" cy="150" r="2.5"/><circle cx="380" cy="95" r="1.6"/><circle cx="220" cy="200" r="1.8"/></g>
+  </svg>
+ </div>
+</section>
+
+<!-- ============ ABOUT / RECREATIONAL ============ -->
+<section class="band" id="about">
+ <div class="wrap">
+  <div class="split">
+   <div>
+    <h2>Recreational classes for every dancer</h2>
+    <p>Our recreational program is where most of our dancers start. Classes run September through June and build real technique in a fun, low-pressure setting. Dancers learn at their own pace, make friends, and perform in our spring recital.</p>
+   </div>
+   <div>
+    <p>Not sure which class is right for your child? Book a free trial class and our teachers will help you find the right level. Siblings are welcome to try together.</p>
+    <a class="btn" href="#" data-link="register">Sign up</a>
+    <a class="btn ghost" href="#contact" style="margin-left:8px">Book a trial class</a>
+   </div>
+  </div>
+  <div class="photos">
+   <div class="ph"><svg viewBox="0 0 100 100"><use href="#dancer"/></svg><span>Photo: ballet class</span></div>
+   <div class="ph alt"><svg viewBox="0 0 100 100"><use href="#dancer"/></svg><span>Photo: recital stage</span></div>
+   <div class="ph alt2"><svg viewBox="0 0 100 100"><use href="#dancer"/></svg><span>Photo: tap and jazz</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ WHAT WE OFFER ============ -->
+<section class="band offer" id="classes">
+ <div class="wrap offer-grid">
+  <div>
+   <h2>What we offer</h2>
+   <p>Everything your dancer needs to grow, from their very first plié to the competition stage.</p>
+   <a class="btn" href="#" data-link="register">Join us</a>
+  </div>
+  <ul>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>Flexible enrollment</b><p>Join any time during the season. Tuition is prorated for the months remaining.</p></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><div><b>Classes for ages 2–18</b><p>Ballet, tap, jazz, hip hop, lyrical and acro, grouped by age and level.</p></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><div><b>Performance opportunities</b><p>A spring recital for every class, plus holiday shows and community events.</p></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><div><b>A supportive environment</b><p>Small class sizes and caring teachers who know every dancer by name.</p></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10l8-6 8 6v10M9 20v-6h6v6"/></svg><div><b>Pre-professional training</b><p>Company and intensive programs for dancers ready for the next step.</p></div></li>
+  </ul>
+ </div>
+</section>
+
+<!-- ============ PROGRAMS ============ -->
+<section class="band" id="programs">
+ <div class="wrap">
+  <h2>Our programs</h2>
+  <p>From toddlers to teens, there's a place for every dancer at Starlight.</p>
+  <div class="progs" id="progs"></div>
+ </div>
+</section>
+
+<!-- ============ SCHEDULE ============ -->
+<section class="band sched" id="schedule">
+ <div class="wrap">
+  <h2>Class schedule</h2>
+  <p>Pick a day to see classes. Each class is 45–60 minutes.</p>
+  <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+  <div id="slots" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- ============ EVENTS CALENDAR ============ -->
+<!-- Hidden for now: Studio Pro will handle events. To show the calendar again, remove "hidden" here and on the two Events links. -->
+<section class="band events" id="events" hidden>
+ <div class="wrap">
+  <h2>Events calendar</h2>
+  <p>Shows, picture day, studio closures and important dates. Click a date to see what's happening.</p>
+  <div class="cal-wrap">
+   <div class="cal">
+    <div class="cal-head">
+     <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">&#8249;</button>
+     <h3 id="calTitle" aria-live="polite"></h3>
+     <button type="button" class="cal-nav" id="calNext" aria-label="Next month">&#8250;</button>
+     <button type="button" class="cal-today" id="calToday">Today</button>
+    </div>
+    <div class="cal-grid cal-dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+    <div class="cal-grid" id="calGrid" role="grid"></div>
+    <div class="legend" id="legend"></div>
+   </div>
+   <aside class="agenda">
+    <h3 id="agendaTitle">Coming up</h3>
+    <ul id="agenda"></ul>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<!-- ============ TUITION ============ -->
+<section class="band tuition" id="tuition">
+ <div class="wrap">
+  <h2>Tuition</h2>
+  <p>Tuition is billed monthly, September through June, and paid automatically through the Parent Portal.</p>
+  <table class="stack">
+   <thead><tr><th>Weekly class time</th><th>Example</th><th class="n">Per month</th></tr></thead>
+   <tbody>
+    <tr><td>45 minutes</td><td>Tiny Tots</td><td class="n">$62</td></tr>
+    <tr><td>1 hour</td><td>One ballet class</td><td class="n">$75</td></tr>
+    <tr><td>2 hours</td><td>Ballet + jazz</td><td class="n">$135</td></tr>
+    <tr><td>3 hours</td><td>Ballet, tap + hip hop</td><td class="n">$185</td></tr>
+    <tr><td>4+ hours</td><td>Company dancers</td><td class="n">$225</td></tr>
+   </tbody>
+  </table>
+  <div class="fees">
+   <div class="fee"><b>$35</b><span>Registration fee per family, once a season</span></div>
+   <div class="fee"><b>10% off</b><span>Each additional sibling's tuition</span></div>
+   <div class="fee"><b>$70</b><span>Recital costume fee per class, due in November</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PARENT PORTAL ============ -->
+<section class="band portal-band" id="portal">
+ <div class="wrap">
+  <div>
+   <h2>Parent Portal</h2>
+   <p>Manage everything for your dancers in one place, from your phone or computer.</p>
+   <a class="btn" href="#" data-link="portal">Log in to the Parent Portal</a>
+   <a class="btn ghost" href="#" data-link="register" style="margin-left:8px">New family? Register</a>
+  </div>
+  <ul>
+   <li>Register and enroll in classes</li>
+   <li>Pay tuition and view statements</li>
+   <li>See your dancers' schedules</li>
+   <li>Buy recital tickets</li>
+   <li>Update contact info</li>
+   <li>Get studio announcements</li>
+  </ul>
+ </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="band faq" id="faq">
+ <div class="wrap" style="max-width:900px">
+  <h2>Frequently asked questions</h2>
+  <div id="faqs"></div>
+ </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div class="info">
+   <h2>Visit us</h2>
+   <p>Come see the studio, meet our teachers, or book a free trial class.</p>
+   <dl>
+    <div><dt>Address</dt><dd>123 Main Street, Suite 4<br>Yourtown, ST 00000</dd></div>
+    <div><dt>Phone</dt><dd><a href="tel:+15555550123">(555) 555-0123</a></dd></div>
+    <div><dt>Email</dt><dd><a href="mailto:hello@starlightdance.com">hello@starlightdance.com</a></dd></div>
+    <div><dt>Office hours</dt><dd>Mon–Thu 3:30–8:30 pm<br>Sat 9:00 am–1:00 pm</dd></div>
+   </dl>
+  </div>
+  <!-- To make this form send emails when you host the site, sign up at formspree.io (free)
+       and put your form URL in action="", e.g. action="https://formspree.io/f/abcdwxyz" -->
+  <form id="contactForm" action="" method="POST">
+   <h3 style="margin:0">Book a free trial class</h3>
+   <div class="row2">
+    <label>Parent name<input name="parent" autocomplete="name" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+   </div>
+   <div class="row2">
+    <label>Dancer's age<input name="age" type="number" min="2" max="18" inputmode="numeric"></label>
+    <label>Interested in<select name="interest"><option>Not sure yet</option><option>Tiny Tots</option><option>Ballet</option><option>Tap</option><option>Jazz / Hip Hop</option><option>Competition Company</option><option>Summer camp</option></select></label>
+   </div>
+   <label>Message<textarea name="message" placeholder="Anything we should know?"></textarea></label>
+   <button class="btn" type="submit">Send</button>
+   <p id="formMsg" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+ <div class="fcols">
+  <div><h3>Navigate</h3><ul><li><a href="#about">About</a></li><li><a href="#programs">Programs</a></li><li><a href="#schedule">Schedule</a></li><li hidden><a href="#events">Events</a></li><li><a href="#tuition">Tuition</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <div><h3>Programs</h3><ul id="fprogs"></ul></div>
+  <div><h3>Policies</h3><ul><li><a href="#">Registration form (PDF)</a></li><li><a href="#">Waiver form (PDF)</a></li><li><a href="#">Dress code</a></li><li><a href="#">Absence and make-up policy</a></li><li><a href="#">Withdrawal policy</a></li><li><a href="#contact">Studio rental</a></li></ul></div>
+  <div><h3>Contact</h3><ul><li>(555) 555-0123</li><li>hello@starlightdance.com</li><li>123 Main Street, Yourtown</li><li><a href="#" data-link="portal">Parent Portal</a></li></ul>
+   <div class="social">
+    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V11H7v4h3v6h4v-6h3l1-4h-4V8.6c0-.4.3-.6 1-.6z"/></svg></a>
+    <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2c-.2-1.6-1-2.6-2.6-2.8C17 5 12 5 12 5s-5 0-7.4.4C3 5.6 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.6 2.6 2.8C7 19 12 19 12 19s5 0 7.4-.4c1.6-.2 2.4-1.2 2.6-2.8.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15V9l5.2 3z"/></svg></a>
+   </div>
+  </div>
+ </div>
+ <div class="copy"><span>© <span id="yr"></span> Starlight Dance Studio. All rights reserved.</span><a class="btn" href="#" data-link="register" style="min-height:40px">Sign up</a></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

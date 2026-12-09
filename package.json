@@ -1,0 +1,20 @@
+{
+  "name": "starlight-dance-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Starlight Dance Studio website with an events admin.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "add-user": "node --env-file-if-exists=.env scripts/user.js add",
+    "remove-user": "node --env-file-if-exists=.env scripts/user.js remove",
+    "list-users": "node --env-file-if-exists=.env scripts/user.js list",
+    "reset-2fa": "node --env-file-if-exists=.env scripts/user.js reset-2fa"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

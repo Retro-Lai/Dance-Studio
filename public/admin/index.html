@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Events admin · Starlight Dance Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="/" aria-label="Back to the website">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 2l4.6 11.6L37 14.4l-9.6 8 3.1 12.1L20 27.8 9.5 34.5l3.1-12.1-9.6-8 12.4-.8z"/></svg>
+   <span>Starlight<br><small>Events admin</small></span>
+  </a>
+  <div class="top-actions">
+   <a href="/#events" target="_blank" rel="noopener">View calendar ↗</a>
+   <span id="whoami" class="whoami"></span>
+   <button type="button" class="link-btn" id="changePw" hidden>Change password</button>
+   <button type="button" class="link-btn" id="logout" hidden>Sign out</button>
+  </div>
+ </div>
+</header>
+
+<!-- ===== SIGN IN ===== -->
+<main id="loginView" class="login" hidden>
+ <form id="loginForm" class="card">
+  <h1>Sign in</h1>
+  <p>Sign in to add and edit events on the website calendar.</p>
+  <label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus></label>
+  <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+  <button class="btn" type="submit">Sign in</button>
+  <p class="msg err" id="loginMsg" role="alert"></p>
+ </form>
+
+ <form id="codeForm" class="card" hidden>
+  <div id="setupPart" hidden>
+   <h1>Set up two-step sign-in</h1>
+   <p>You only need to do this once. It keeps the events page safe even if someone learns your password.</p>
+   <ol class="steps">
+    <li>On your phone, install a free authenticator app such as <b>Google Authenticator</b> or <b>Microsoft Authenticator</b>.</li>
+    <li>In the app, tap <b>+</b> and scan this code:
+     <img id="qr" alt="QR code to scan with your authenticator app" width="220" height="220">
+     <details><summary>Can't scan it?</summary><p>Choose "Enter a setup key" in the app and type: <code id="secret"></code></p></details>
+    </li>
+    <li>Type the 6-digit code the app shows for <b>Starlight Dance Studio</b>:</li>
+   </ol>
+  </div>
+  <div id="codePart" hidden>
+   <h1>Enter your code</h1>
+   <p>Open your authenticator app and type the 6-digit code for <b>Starlight Dance Studio</b>.</p>
+  </div>
+  <label>6-digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="7" required class="code-input"></label>
+  <div class="actions">
+   <button class="btn" type="submit">Continue</button>
+   <button class="btn ghost" type="button" id="codeBack">Back</button>
+  </div>
+  <p class="msg err" id="codeMsg" role="alert"></p>
+ </form>
+</main>
+
+<!-- ===== EVENTS ===== -->
+<main id="appView" class="app" hidden>
+ <section class="card" aria-labelledby="formTitle">
+  <h1 id="formTitle">Add an event</h1>
+  <form id="eventForm" novalidate>
+   <label>Event name <span class="req">required</span>
+    <input name="title" maxlength="120" required placeholder="e.g. Holiday Showcase">
+   </label>
+   <div class="row2">
+    <label>Date <span class="req">required</span><input name="date" type="date" required></label>
+    <label>Time <span class="opt">optional</span><input name="time" maxlength="60" placeholder="e.g. 2:00 pm"></label>
+   </div>
+   <label class="check"><input type="checkbox" id="multiDay"> This event lasts more than one day</label>
+   <label id="endWrap" hidden>Last day<input name="end" type="date"></label>
+
+   <fieldset>
+    <legend>What kind of event?</legend>
+    <div class="types">
+     <label><input type="radio" name="type" value="show"><span><i class="dot t-show"></i>Show or performance</span></label>
+     <label><input type="radio" name="type" value="studio" checked><span><i class="dot t-studio"></i>Studio event</span></label>
+     <label><input type="radio" name="type" value="reg"><span><i class="dot t-reg"></i>Registration or deadline</span></label>
+     <label><input type="radio" name="type" value="closed"><span><i class="dot t-closed"></i>Studio closed</span></label>
+    </div>
+   </fieldset>
+
+   <label>Notes <span class="opt">optional</span>
+    <textarea name="note" maxlength="500" rows="3" placeholder="Location, what to bring, who it's for…"></textarea>
+   </label>
+
+   <div class="actions">
+    <button class="btn" type="submit" id="saveBtn">Add to calendar</button>
+    <button class="btn ghost" type="button" id="cancelEdit" hidden>Cancel</button>
+   </div>
+   <p class="msg" id="formMsg" role="status"></p>
+  </form>
+ </section>
+
+ <section class="card list" aria-labelledby="listTitle">
+  <div class="list-head">
+   <h2 id="listTitle">Events</h2>
+   <div class="tabs" role="group" aria-label="Show">
+    <button type="button" data-show="upcoming" aria-pressed="true">Upcoming</button>
+    <button type="button" data-show="past" aria-pressed="false">Past</button>
+   </div>
+  </div>
+  <ul id="eventList" aria-live="polite"></ul>
+ </section>
+</main>
+
+<!-- ===== CHANGE PASSWORD ===== -->
+<dialog id="pwDialog" aria-labelledby="pwTitle">
+ <form id="pwForm" class="card">
+  <h2 id="pwTitle">Change password</h2>
+  <input name="username" autocomplete="username" hidden>
+  <label>Current password<input type="password" name="current" autocomplete="current-password" required></label>
+  <label>New password <span class="opt">at least 10 characters</span><input type="password" name="password" autocomplete="new-password" minlength="10" required></label>
+  <label>Type the new password again<input type="password" name="confirm" autocomplete="new-password" required></label>
+  <p class="hint">You'll stay signed in here. Anywhere else you're signed in will be signed out.</p>
+  <div class="actions">
+   <button class="btn" type="submit">Change password</button>
+   <button class="btn ghost" type="button" id="pwCancel">Cancel</button>
+  </div>
+  <p class="msg" id="pwMsg" role="status"></p>
+ </form>
+</dialog>
+
+<script src="admin.js"></script>
+</body>
+</html>
